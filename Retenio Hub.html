@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retenio Hub — портал сотрудников</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eef1f4;--surf:#ffffff;--ink:#14212e;--mut:#5d6b79;--line:#dde3e9;--side:#10283c;--sideink:#c3d2de;--brand:#0f8f8a;--brandsoft:#dff3f1;--warn:#c27c00;--bad:#c4384b;--ok:#23845a;--hover:#f5f8fa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141d;--surf:#121f2c;--ink:#e6edf3;--mut:#93a3b2;--line:#233444;--side:#0a1a28;--sideink:#a9bccb;--brand:#2fc2bb;--brandsoft:#13383a;--warn:#e8a317;--bad:#ef6b7d;--ok:#4cc38a;--hover:#182838;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b141d;--surf:#121f2c;--ink:#e6edf3;--mut:#93a3b2;--line:#233444;--side:#0a1a28;--sideink:#a9bccb;--brand:#2fc2bb;--brandsoft:#13383a;--warn:#e8a317;--bad:#ef6b7d;--ok:#4cc38a;--hover:#182838;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.login{min-height:100%;display:grid;grid-template-columns:1.1fr 1fr}
+.login .hero{background:var(--side);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.2px}
+.mark i{width:28px;height:28px;border-radius:50%;border:5px solid var(--brand);border-right-color:transparent;display:inline-block}
+.hero h1{font-size:40px;line-height:1.15;font-weight:600;max-width:15ch}
+.hero p{color:var(--sideink);max-width:46ch}
+.q{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.q div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #ffffff22;color:var(--sideink);font-size:14px}
+.q b{color:#fff;font-weight:600}
+.login form{padding:56px;display:flex;flex-direction:column;gap:16px;justify-content:center;max-width:460px;width:100%}
+.login h2{font-size:26px;font-weight:600}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px}
+input,select,textarea{border:1px solid var(--line);background:var(--surf);border-radius:6px;padding:10px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.btn{border:0;background:var(--brand);color:#fff;border-radius:6px;padding:10px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.demo{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip.on{background:var(--brandsoft);border-color:var(--brand);color:var(--ink);font-weight:600}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.app{height:100%;display:grid;grid-template-columns:248px 1fr;grid-template-rows:60px 1fr}
+.side{grid-row:1/3;background:var(--side);color:var(--sideink);display:flex;flex-direction:column;padding:18px 12px;gap:24px;overflow:auto}
+.side .mark{color:#fff;padding:0 8px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:6px;color:inherit;text-decoration:none;border-left:3px solid transparent}
+.nav a:hover{background:#ffffff12}
+.nav a.on{background:#ffffff1a;color:#fff;font-weight:600;border-left-color:var(--brand)}
+.nav small{background:var(--brand);color:#06201f;border-radius:999px;padding:0 7px;font-weight:700;font-size:12px}
+.side .foot{margin-top:auto;font-size:13px;padding:0 8px;color:#8fa4b5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;background:var(--surf);border-bottom:1px solid var(--line)}
+.top h1{font-size:18px;font-weight:600}
+.top .r{display:flex;align-items:center;gap:14px}
+.date{color:var(--mut);font-size:14px}
+.me{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#06201f;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.me span{line-height:1.2}.me small{display:block;color:var(--mut)}
+.burger{display:none;border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px}
+.main{overflow:auto;padding:28px 32px 48px}
+.wrap{max-width:1040px;display:flex;flex-direction:column;gap:32px}
+.sec>h2{font-size:17px;font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec>h2 small{font-weight:400;color:var(--mut);font-size:13px}
+.row{display:grid;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--hover)}
+.risk{grid-template-columns:90px 1.4fr 1.6fr 150px 120px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--bad)}
+.mut{color:var(--mut);font-size:13px}
+.news{grid-template-columns:96px 1fr}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12px;font-weight:600;background:var(--brandsoft)}
+.tag.hi{background:#c4384b22;color:var(--bad)}.tag.mid{background:#e8a31722;color:var(--warn)}.tag.ok{background:#23845a22;color:var(--ok)}
+.task{grid-template-columns:1fr 130px 150px}
+.prog{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:6px}
+.prog div b{font-size:28px;font-weight:600;display:block;line-height:1.1}
+.doc{grid-template-columns:1fr 100px 80px;cursor:pointer}
+.docd{padding:0 4px 14px;color:var(--mut);border-bottom:1px solid var(--line)}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.prof div{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.prof span{color:var(--mut)}
+.form{display:flex;flex-direction:column;gap:14px;max-width:560px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;font-size:14px;z-index:20}
+
+/* ==== НОВЫЕ ЭЛЕМЕНТЫ ==== */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.metric{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:16px 18px;position:relative;overflow:hidden}
+.metric::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+.metric.warn::before{background:var(--warn)}
+.metric.bad::before{background:var(--bad)}
+.metric.ok::before{background:var(--ok)}
+.metric .k{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:600}
+.metric .v{font-size:28px;font-weight:700;line-height:1.1;margin:6px 0 2px}
+.metric .s{font-size:12px;color:var(--mut)}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line);font-weight:600}
+.table td{padding:11px 10px;border-bottom:1px solid var(--line)}
+.table tr:hover td{background:var(--hover)}
+.feature{margin-bottom:12px}
+.feature .fline{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.feature .fline b.neg{color:var(--ok)}.feature .fline b.pos{color:var(--bad)}
+.feature .bar i{background:var(--ok)}
+.feature .bar i.pos{background:var(--bad)}
+.cm{display:grid;grid-template-columns:64px 1fr 1fr;gap:6px;max-width:320px;margin:8px auto}
+.cm>div{display:grid;place-items:center;border-radius:8px;padding:18px 8px;font-weight:700;font-size:18px}
+.cm .hlbl{font-size:11px;color:var(--mut);text-transform:uppercase;font-weight:600;padding:0;display:block;background:none}
+.cm .tn{background:#23845a22;color:var(--ok)}
+.cm .fp{background:#c4384b22;color:var(--bad)}
+.cm .fn{background:#e8a31722;color:var(--warn)}
+.cm .tp{background:#23845a33;color:var(--ok)}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+/* симулятор */
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.sim-result{margin-top:14px;padding:16px;background:var(--hover);border-radius:8px;border:1px solid var(--line)}
+.sim-big{font-size:42px;font-weight:800;line-height:1.1}
+.sim-factors{margin-top:10px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.sim-factors div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
+
+/* сравнение */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.compare-box{padding:16px;border-radius:10px;border:1px solid var(--line);text-align:center}
+.compare-box .num{font-size:30px;font-weight:800;display:block;margin-bottom:4px}
+.compare-box .lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.compare-box.bad{background:#c4384b08;border-color:#c4384b44}
+.compare-box.ok{background:#23845a08;border-color:#23845a44}
+
+/* аудит */
+.audit{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.audit div{display:flex;gap:10px;align-items:center;padding:6px 8px;border-bottom:1px dashed var(--line)}
+.audit time{color:var(--mut);flex:none;width:44px;font-size:12px}
+
+/* бейдж демо */
+.demo-badge{background:var(--brandsoft);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+.demo-badge a{color:var(--brand);text-decoration:none;font-weight:700;margin-left:4px}
+
+/* модалка клиента */
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.modal .inner{background:var(--surf);border-radius:12px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.modal h3{margin-bottom:14px;font-size:20px}
+.modal .close{float:right;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--mut)}
+
+/* кнопка скачивания */
+.dl-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+@media (max-width:860px){
+.login{grid-template-columns:1fr}.login .hero{padding:32px 24px}.hero h1{font-size:30px}.login form{padding:32px 24px;max-width:none}
+.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:10;transform:translateX(-100%);padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.app.open .side{transform:none}.burger{display:block}.top{padding:0 14px}.date,.me span{display:none}.main{padding:20px 16px 40px}
+.risk{grid-template-columns:1fr 1fr}.risk .why{grid-column:1/3}.task{grid-template-columns:1fr 1fr}.task>:first-child{grid-column:1/3}.prof{grid-template-columns:1fr}.news{grid-template-columns:1fr;gap:4px}.doc{grid-template-columns:1fr 70px}.doc>:nth-child(3){display:none}
+.sim-grid,.compare{grid-template-columns:1fr}
+}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var USERS={
+"aigerim@retenio.kz":{n:"Айгерим Нурлан",ini:"АН",role:"Оператор удержания",dept:"Отдел удержания клиентов",id:"RT-0142",mgr:"Ольга Ким",since:"март 2024",office:"Актау, офис 2",tel:"+7 701 555 01 42",pages:["home","profile","tasks","docs","appeals"]},
+"daniyar@retenio.kz":{n:"Данияр Сейтказин",ini:"ДС",role:"Аналитик данных",dept:"Отдел аналитики",id:"RT-0087",mgr:"Ольга Ким",since:"август 2023",office:"Актау, офис 1",tel:"+7 702 555 08 87",pages:["home","profile","tasks","docs","appeals","model"]},
+"olga@retenio.kz":{n:"Ольга Ким",ini:"ОК",role:"Руководитель отдела удержания",dept:"Отдел удержания клиентов",id:"RT-0021",mgr:"Директор по клиентам",since:"январь 2022",office:"Актау, офис 1",tel:"+7 705 555 00 21",pages:["home","profile","tasks","docs","appeals","model"]}};
+var TASKS={
+"aigerim@retenio.kz":[["t1","Обзвон: клиенты с риском ухода выше 70%","сегодня","hi"],["t2","Подготовить удерживающее предложение для помесячных контрактов","12 дек.","mid"],["t3","Заполнить отчёт по итогам недели","11 дек.","ok"],["t4","Пройти инструктаж по новому скрипту разговора","15 дек.","ok"]],
+"daniyar@retenio.kz":[["t5","Переобучить модель на ноябрьских данных","11 дек.","hi"],["t6","Проверить качество прогноза для контрактов на 1–2 года","14 дек.","mid"],["t7","Обновить дашборд риска для отдела удержания","18 дек.","ok"]],
+"olga@retenio.kz":[["t8","Утвердить порог риска для звонков (сейчас 0,305)","10 дек.","hi"],["t9","Согласовать бюджет удерживающих предложений на январь","16 дек.","mid"],["t10","Провести оценку операторов за квартал","22 дек.","ok"]]};
+var RISK=[["C-7421","Помесячный · оптоволокно",.91,"срок 2 мес., оплата электронным чеком"],["C-5530","Помесячный · оптоволокно",.84,"срок 5 мес., высокий ежемесячный платёж"],["C-1187","Помесячный · DSL",.77,"срок 3 мес., нет техподдержки"],["C-9024","Помесячный · оптоволокно",.72,"срок 9 мес., оплата электронным чеком"],["C-3316","Годовой · оптоволокно",.58,"нет дополнительных услуг"],["C-6402","Помесячный · DSL",.49,"срок 14 мес., бумажный счёт"]];
+var NEWS=[["9 дек.","Важно","Порог риска для обзвона снижен до 0,305: список клиентов в очереди вырос примерно на треть."],["8 дек.","Обучение","Во вторник в 15:00 разбор нового скрипта удерживающего разговора. Участие обязательно для операторов."],["5 дек.","Компания","Retenio подключила пятого клиента — региональный оператор связи. Спасибо отделу аналитики за быстрый запуск."]];
+var DOCS=[["Как читать оценку риска ухода","Инструкции","PDF","Оценка — вероятность ухода от 0 до 1. Выше 0,7 — звоним в первую очередь. Смотрите причины рядом с оценкой: они подсказывают, что предложить клиенту."],["Скрипт удерживающего разговора","Инструкции","PDF","Приветствие, уточнение причины, предложение, фиксация результата. Не обещайте скидку, пока не уточнили причину недовольства."],["Регламент обработки обращений клиентов","Регламенты","PDF","Срок первого ответа — 4 рабочих часа. Эскалация руководителю — если клиент просит о расторжении договора."],["Заявление на отпуск","Формы","DOCX","Заполните даты и отправьте руководителю не позднее чем за 14 дней до начала отпуска."],["Служебная записка","Формы","DOCX","Используйте для запроса оборудования, доступа к системам или изменения графика."],["Политика работы с персональными данными","Регламенты","PDF","Данные клиентов открывайте только в рабочей системе и не копируйте их в личные мессенджеры и почту."]];
+var ST=["Новая","В работе","Выполнена"];
+var MODEL={
+  roc:0.8347, prauc:0.6449, f1:0.5748, recall:0.7406, precision:0.5337, threshold:0.305,
+  models:[["XGBoost",0.8347,0.6449,0.5748,"best"],["LogisticRegression",0.8421,0.6343,0.6040,""],["DecisionTree",0.8345,0.6271,0.5625,""],["RandomForest",0.8195,0.6099,0.5397,""]],
+  features:[["tenure (стаж клиента)",-1.42],["Contract: Two year",-1.31],["InternetService: Fiber optic",+0.78],["Contract: Month-to-month",+0.61],["MonthlyCharges",+0.55],["TotalCharges",+0.49],["InternetService: DSL",-0.45],["PaperlessBilling: No",-0.34]],
+  cm:{tn:793,fp:242,fn:97,tp:277}
+};
+var S=load(),root=document.getElementById("root"),dfilter="Все",openDoc=-1,toast="",modalId=null;
+function load(){try{var v=JSON.parse(localStorage.getItem("rt-hub")||"null");if(v)return v}catch(e){}return{u:null,st:{},called:{},appeals:[],tel:{},theme:null,audit:[],sim:null}}
+function save(){try{localStorage.setItem("rt-hub",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function stOf(id){return S.st[id]||0}
+function say(t){toast=t;draw();setTimeout(function(){toast="";draw()},2200)}
+function logAction(text){if(!S.audit)S.audit=[];S.audit.unshift({t:new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}),who:S.u?USERS[S.u].n.split(" ")[0]:"Система",text:text});if(S.audit.length>12)S.audit.pop();save()}
+function applyTheme(){document.documentElement.setAttribute("data-theme",S.theme||"auto")}
+function toggleTheme(){S.theme=(S.theme=="dark")?"light":(S.theme=="light")?"auto":"dark";save();applyTheme();draw()}
+applyTheme();
+function draw(){S.u&&USERS[S.u]?app():login()}
+var lemail="aigerim@retenio.kz",lerr="";
+function login(){
+root.innerHTML='<div class="login"><div class="hero"><div class="mark"><i></i>Retenio</div><div style="display:flex;flex-direction:column;gap:16px"><h1>Клиент, который уходит, должен услышать нас первым</h1><p>Retenio Hub — рабочий портал сотрудников. Здесь задачи, документы, обращения к руководству и очередь клиентов, которых модель считает рискованными.</p></div><div class="q"><div><span>Клиентов под наблюдением</span><b>1 240 000</b></div><div><span>Находим уходящих (recall)</span><b>74%</b></div><div><span>PR-AUC модели</span><b>0,6449</b></div></div></div>'+
+'<form id="lf"><h2>Вход для сотрудников</h2><div class="demo">Демо-учётные записи (пароль для всех: demo)<div class="chips">'+Object.keys(USERS).map(function(e){return'<button type="button" class="chip'+(e==lemail?" on":"")+'" data-e="'+e+'">'+USERS[e].n.split(" ")[0]+" · "+USERS[e].role.split(" ")[0]+'</button>'}).join("")+'</div></div><label>Рабочая почта<input name="e" type="email" value="'+lemail+'" autocomplete="username"></label><label>Пароль<input name="p" type="password" value="demo" autocomplete="current-password"></label><div class="err" role="alert">'+lerr+'</div><button class="btn" type="submit">Войти</button></form></div>'}
+function nav(){var h=(location.hash||"#home").slice(1),t=TASKS[S.u].filter(function(x){return stOf(x[0])<2}).length,pages=USERS[S.u].pages||["home","profile","tasks","docs","appeals"];
+return pages.map(function(k){var lbl={home:"Главная",profile:"Мой профиль",tasks:"Мои задачи",docs:"Документы",appeals:"Обращения",model:"Аналитика модели"}[k];var c=(k=="tasks"&&t)?"<small>"+t+"</small>":"";return'<a href="#'+k+'" class="'+(h==k?"on":"")+'">'+lbl+c+"</a>"}).join("")}
+var TITLES={home:"Главная",profile:"Мой профиль",tasks:"Мои задачи",docs:"Документы",appeals:"Обращения",model:"Аналитика модели"};
+function app(){var u=USERS[S.u],h=(location.hash||"#home").slice(1);if(!TITLES[h])h="home";if(u.pages.indexOf(h)<0)h="home";var open=root.firstChild&&root.firstChild.classList&&root.firstChild.classList.contains("open");
+root.innerHTML='<div class="app'+(open?" open":"")+'" id="app"><aside class="side"><div class="mark"><i></i>Retenio Hub</div><nav class="nav">'+nav()+'</nav><div class="foot">Отдел: '+esc(u.dept)+'<br>Поддержка: hub@retenio.kz</div></aside><header class="top"><div style="display:flex;align-items:center;gap:12px"><button class="burger" data-a="menu" aria-label="Меню">Меню</button><h1>'+TITLES[h]+'</h1></div><div class="r"><span class="date">'+new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})+'</span><button class="btn ghost sm" data-a="theme" title="Сменить тему">'+((S.theme||"auto")=="dark"?"Тёмная":(S.theme=="light"?"Светлая":"Авто"))+'</button><div class="me"><div class="av">'+u.ini+'</div><span>'+esc(u.n)+'<small>'+esc(u.role)+'</small></span></div><button class="btn ghost sm" data-a="out">Выйти</button></div></header><main class="main"><div class="wrap">'+VIEW[h](u)+'</div></main></div>'+(toast?'<div class="toast" role="status">'+toast+"</div>":"")+(modalId?modalHTML():'')}
+function modalHTML(){var r=RISK.find(function(x){return x[0]==modalId});if(!r)return"";return'<div class="modal on" data-a="closeModal"><div class="inner" onclick="event.stopPropagation()"><button class="close" data-a="closeModal">×</button><h3>Клиент '+r[0]+'</h3><p class="mut" style="margin-bottom:14px">'+r[1]+'</p><div class="metrics" style="grid-template-columns:1fr 1fr"><div class="metric '+(r[2]>0.7?'bad':r[2]>0.4?'warn':'ok')+'"><div class="k">Вероятность ухода</div><div class="v">'+(r[2]*100).toFixed(0)+'%</div><div class="s">'+(r[2]>0.7?'Высокий риск':r[2]>0.4?'Средний риск':'Низкий риск')+'</div></div><div class="metric"><div class="k">Тариф</div><div class="v" style="font-size:18px">'+(r[1].includes('Fiber')?'Оптоволокно':'DSL')+'</div><div class="s">'+(r[1].includes('Month')?'Помесячный':'Годовой')+'</div></div></div><div class="card" style="margin-top:14px"><b style="font-size:14px">Причины риска</b><ul style="margin:8px 0 0 18px;font-size:13px;line-height:1.8"><li>'+r[3]+'</li><li>Медианный платёж по группе выше среднего</li><li>Нет дополнительных услуг (охрана, ТВ)</li></ul></div><div style="margin-top:16px;display:flex;gap:10px"><button class="btn" data-a="call" data-id="'+r[0]+'">'+(S.called[r[0]]?'Уже связались':'Позвонить')+'</button><button class="btn ghost" data-a="closeModal">Закрыть</button></div></div></div>'}
+var VIEW={
+home:function(u){var t=TASKS[S.u];
+return'<div class="sec"><h2>Доброе утро, '+esc(u.n.split(" ")[0])+'<small>Открытых задач: '+t.filter(function(x){return stOf(x[0])<2}).length+'</small></h2></div>'+
+'<div class="sec"><h2>Сравнение подходов<small>Данные тестовой выборки</small></h2><div class="compare"><div class="compare-box bad"><span class="num">~26%</span><div class="lbl">Без модели (базовая доля)</div><div style="font-size:12px;margin-top:6px;color:var(--mut)">нашли бы 97 из 374 ушедших</div></div><div class="compare-box ok"><span class="num">72%</span><div class="lbl">С моделью (порог 0,327)</div><div style="font-size:12px;margin-top:6px;color:var(--mut)">нашли 270 из 374 ушедших</div></div></div><p class="mut" style="margin-top:10px;font-size:12px">Модель находит в 2,8 раза больше уходящих клиентов за счёт 233 ложных тревог. Для бизнеса потеря клиента дороже лишнего звонка.</p></div>'+
+'<div class="sec"><h2>Очередь удержания<small>Кликните на клиента, чтобы увидеть детали</small></h2>'+RISK.map(function(r){var c=S.called[r[0]];return'<div class="row risk" data-a="openClient" data-id="'+r[0]+'"><b>'+r[0]+'</b><div>'+r[1]+'</div><div class="why mut">'+r[3]+'</div><div>'+Math.round(r[2]*100)+'% риск<div class="bar"><i style="width:'+r[2]*100+'%"></i></div></div><button class="btn sm'+(c?" ghost":"")+'" data-a="call" data-id="'+r[0]+'">'+(c?"Связались":"Позвонить")+"</button></div>"}).join("")+"</div>"+
+'<div class="sec"><h2>Симулятор риска<small>Интерактив: соберите профиль клиента — увидите вероятность и вклад факторов</small></h2>'+VIEW.sim()+'</div>'+
+'<div class="sec"><h2>Объявления</h2>'+NEWS.map(function(n){return'<div class="row news"><span class="mut">'+n[0]+'</span><div><span class="tag">'+n[1]+"</span> "+n[2]+"</div></div>"}).join("")+"</div>"+
+(S.audit&&S.audit.length?'<div class="sec"><h2>Последние действия<small>Аудит-лог сессии</small></h2><div class="audit">'+S.audit.slice(0,6).map(function(a){return'<div><time>'+a.t+'</time><span><b>'+esc(a.who)+'</b> '+esc(a.text)+'</span></div>'}).join("")+'</div></div>':'')},
+sim:function(){return'<div class="card"><div class="sim-grid"><label>Тип контракта<select id="sim-contract"><option value="mtm">Месяц-в-месяц</option><option value="one">Год</option><option value="two">Два года</option></select></label><label>Интернет<select id="sim-internet"><option value="fiber">Оптоволокно</option><option value="dsl">DSL</option><option value="no">Без интернета</option></select></label><label>Оплата<select id="sim-payment"><option value="echeck">Электронный чек</option><option value="mcheck">Почтовый чек</option><option value="bank">Банковский перевод</option><option value="card">Карта</option></select></label><label>Стаж, мес.<input id="sim-tenure" type="number" min="0" max="72" value="6"></label></div><button class="btn" data-a="simulate">Рассчитать риск</button><div id="sim-result"></div></div>'},
+profile:function(u){var tel=S.tel[S.u]||u.tel;
+return'<div class="sec"><h2>Личные данные</h2><div class="prof"><div><span>ФИО</span><b>'+esc(u.n)+'</b></div><div><span>Табельный номер</span>'+u.id+'</div><div><span>Должность</span>'+esc(u.role)+'</div><div><span>Подразделение</span>'+esc(u.dept)+'</div><div><span>Руководитель</span>'+esc(u.mgr)+'</div><div><span>В компании с</span>'+u.since+'</div><div><span>Рабочая почта</span>'+esc(S.u)+'</div><div><span>Офис</span>'+u.office+'</div></div></div>'+
+'<div class="sec"><h2>Доступ к разделам<small>Права согласно роли</small></h2><div class="roles">'+u.pages.map(function(p){return'<span class="tag">'+TITLES[p]+'</span>'}).join("")+'</div><p class="mut" style="margin-top:10px">Аналитика модели доступна только аналитикам и руководителям — так отображается ролевая модель.</p></div>'+
+'<div class="sec"><h2>Настройки</h2><div class="card"><label>Тема<input value="'+((S.theme||"auto")=="dark"?"Тёмная":(S.theme=="light"?"Светлая":"Авто"))+'" disabled></label><div style="margin-top:8px"><button class="btn ghost sm" data-a="theme">Сменить тему</button></div><div style="margin-top:12px;font-size:13px;color:var(--mut)">Уведомления по email: <b>включены</b>. Язык интерфейса: <b>Русский</b>.</div></div></div>'+
+'<div class="sec"><h2>Контактный телефон</h2><form class="form" id="telf"><label>Телефон для связи<input name="t" value="'+esc(tel)+'"></label><div><button class="btn" type="submit">Сохранить телефон</button></div></form></div>'},
+tasks:function(){var t=TASKS[S.u],d=t.filter(function(x){return stOf(x[0])==2}).length;
+return'<div class="prog"><div><b>'+(t.length-d)+'</b><span class="mut">в работе и новые</span></div><div><b>'+d+'</b><span class="mut">выполнено</span></div></div><div class="sec"><h2>Рабочие поручения<small>Нажмите на статус, чтобы сменить его</small></h2>'+t.map(function(x){var s=stOf(x[0]);return'<div class="row task"><div'+(s==2?' style="color:var(--mut);text-decoration:line-through"':"")+">"+x[1]+'</div><div><span class="tag '+x[3]+'">срок: '+x[2]+'</span></div><button class="btn sm ghost" data-a="st" data-id="'+x[0]+'">'+ST[s]+"</button></div>"}).join("")+"</div>"},
+docs:function(){var cats=["Все","Инструкции","Формы","Регламенты"];
+return'<div class="chips">'+cats.map(function(c){return'<button class="chip'+(c==dfilter?" on":"")+'" data-a="cat" data-c="'+c+'">'+c+"</button>"}).join("")+'</div><div class="sec"><h2>Инструкции и формы</h2>'+DOCS.map(function(d,i){if(dfilter!="Все"&&d[1]!=dfilter)return"";return'<div class="row doc" data-a="doc" data-i="'+i+'" tabindex="0"><b>'+d[0]+'</b><span class="mut">'+d[1]+'</span><span class="mut">'+d[2]+"</span></div>"+(openDoc==i?'<div class="docd">'+d[3]+"</div>":"")}).join("")+"</div>"},
+appeals:function(u){var mine=S.appeals.filter(function(a){return a.u==S.u});
+return'<div class="sec"><h2>Связь с руководством</h2><form class="form" id="apf" style="margin-top:16px"><label>Кому<select name="to"><option>'+esc(u.mgr)+' (непосредственный руководитель)</option><option>Руководство компании</option><option>Отдел кадров</option><option>ИТ-поддержка</option></select></label><label>Тема<input name="s" required maxlength="80" placeholder="Например, запрос на изменение графика"></label><label>Сообщение<textarea name="m" required placeholder="Опишите вопрос или предложение"></textarea></label><div><button class="btn" type="submit">Отправить обращение</button></div></form></div>'+
+'<div class="sec"><h2>Мои обращения</h2>'+(mine.length?mine.map(function(a){return'<div class="row news"><span class="mut">'+a.d+'</span><div><b>'+esc(a.s)+'</b> <span class="tag mid">Отправлено</span><div class="mut">'+esc(a.to)+": "+esc(a.m)+"</div></div></div>"}).join(""):'<p class="mut" style="padding:16px 4px">Обращений пока нет. Напишите руководителю через форму выше.</p>')+"</div>"},
+model:function(){
+var M=MODEL;
+return'<div class="sec"><h2>Качество модели прогнозирования оттока<small>XGBoost · обучено на 7 043 клиентах · доля оттока 26,5%</small></h2>'+
+'<div class="metrics" style="margin-top:16px">'+
+'<div class="metric ok"><div class="k">ROC-AUC</div><div class="v">'+M.roc.toFixed(4)+'</div><div class="s">разделяющая способность</div></div>'+
+'<div class="metric warn"><div class="k">PR-AUC</div><div class="v">'+M.prauc.toFixed(4)+'</div><div class="s">основная метрика при дисбалансе</div></div>'+
+'<div class="metric"><div class="k">F1-score</div><div class="v">'+M.f1.toFixed(4)+'</div><div class="s">порог 0,5</div></div>'+
+'<div class="metric bad"><div class="k">Recall</div><div class="v">'+(M.recall*100).toFixed(1)+'%</div><div class="s">на тесте, порог 0,305</div></div>'+
+'</div><div class="dl-row"><button class="btn" data-a="downloadReport">Скачать отчёт (CSV)</button><button class="btn ghost" data-a="printReport">Сохранить как PDF</button></div></div>'+
+'<div class="sec"><h2>Сравнение моделей</h2><table class="table"><thead><tr><th>Модель</th><th>ROC-AUC</th><th>PR-AUC</th><th>F1</th></tr></thead><tbody>'+
+M.models.map(function(r){return'<tr><td>'+(r[4]=="best"?"<b>"+r[0]+" ★</b>":r[0])+'</td><td>'+r[1].toFixed(4)+'</td><td'+(r[4]=="best"?' style="color:var(--ok);font-weight:700"':'')+'>'+r[2].toFixed(4)+'</td><td>'+r[3].toFixed(4)+'</td></tr>'}).join("")+
+'</tbody></table><p class="mut" style="margin-top:12px">Лучшая по PR-AUC — XGBoost. Порог 0,305: F1 = 0,6204, Recall = 74,06%.</p></div>'+
+'<div class="sec"><h2>Матрица ошибок<small>тестовая выборка, порог 0,5</small></h2><div class="cm">'+
+'<div class="hlbl"></div><div class="hlbl">Предсказано: остался</div><div class="hlbl">Предсказано: ушёл</div>'+
+'<div class="hlbl">Остался</div><div class="tn">'+M.cm.tn+'</div><div class="fp">'+M.cm.fp+'</div>'+
+'<div class="hlbl">Ушёл</div><div class="fn">'+M.cm.fn+'</div><div class="tp">'+M.cm.tp+'</div>'+
+'</div><p class="mut" style="text-align:center;margin-top:12px">Находим '+(M.cm.tp+M.cm.fn>0?Math.round(M.cm.tp/(M.cm.tp+M.cm.fn)*100):0)+'% ушедших; ложных тревог — '+M.cm.fp+'.</p></div>'+
+'<div class="sec"><h2>Топ факторов оттока<small>коэффициенты логистической регрессии</small></h2>'+
+M.features.map(function(f){var w=Math.min(100,Math.abs(f[1])/1.5*100);var pos=f[1]>0;return'<div class="feature"><div class="fline"><span>'+esc(f[0])+'</span><b class="'+(pos?"pos":"neg")+'">'+(pos?"+":"")+f[1].toFixed(2)+'</b></div><div class="bar"><i class="'+(pos?"pos":"")+'" style="width:'+w+'%"></i></div></div>'}).join("")+
+'<p class="mut" style="margin-top:10px">Красные — повышают риск, зелёные — снижают.</p></div>'+
+'<div class="sec"><h2>Связь с очередью</h2><p class="mut">Оценка риска для клиентов в очереди — это выход модели. Оператор видит вероятность и причины; руководитель утверждает порог; аналитик переобучает модель.</p></div>'}};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a],[data-e]");if(!b)return;
+if(b.dataset.e){lemail=b.dataset.e;lerr="";return login()}
+var a=b.dataset.a;
+if(a=="out"){S.u=null;save();location.hash="";return draw()}
+if(a=="menu"){document.getElementById("app").classList.toggle("open");return}
+if(a=="theme"){return toggleTheme()}
+if(a=="openClient"){modalId=b.dataset.id;return draw()}
+if(a=="closeModal"){modalId=null;return draw()}
+if(a=="call"){e.stopPropagation();S.called[b.dataset.id]=!S.called[b.dataset.id];logAction("изменил статус клиента "+(b.dataset.id||""));save();return draw()}
+if(a=="st"){S.st[b.dataset.id]=(stOf(b.dataset.id)+1)%3;logAction("сменил статус задачи "+b.dataset.id);save();return draw()}
+if(a=="cat"){dfilter=b.dataset.c;openDoc=-1;return draw()}
+if(a=="doc"){openDoc=openDoc==+b.dataset.i?-1:+b.dataset.i;return draw()}
+if(a=="simulate"){return runSim()}
+if(a=="downloadReport"){return downloadReport()}
+if(a=="printReport"){return window.print()}
+});
+function runSim(){
+  var c=document.getElementById("sim-contract").value,i=document.getElementById("sim-internet").value,p=document.getElementById("sim-payment").value,t=+document.getElementById("sim-tenure").value;
+  var wc={mtm:+0.61,one:-0.55,two:-1.31},wi={fiber:+0.78,dsl:-0.45,no:-0.20},wp={echeck:+0.42,mcheck:+0.10,bank:-0.15,card:-0.15},wt=-0.025*t;
+  var score=-0.80+wc[c]+wi[i]+wp[p]+wt,prob=1/(1+Math.exp(-score));
+  var parts=[["Контракт",wc[c]],["Интернет",wi[i]],["Оплата",wp[p]],["Стаж",wt]].sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])});
+  var color=prob>0.7?"var(--bad)":prob>0.4?"var(--warn)":"var(--ok)";
+  document.getElementById("sim-result").innerHTML='<div class="sim-result"><div style="font-size:13px;color:var(--mut)">Вероятность ухода</div><div class="sim-big" style="color:'+color+'">'+(prob*100).toFixed(1)+'%</div><div class="sim-factors"><b style="margin-top:6px">Вклад факторов:</b>'+parts.map(function(pt){return'<div><span>'+pt[0]+'</span><b style="color:'+(pt[1]>0?"var(--bad)":"var(--ok)")+'">'+(pt[1]>0?"+":"")+pt[1].toFixed(2)+'</b></div>'}).join("")+'</div></div>';
+  logAction("рассчитал риск в симуляторе: "+(prob*100).toFixed(0)+"%");
+  save();
+}
+function downloadReport(){
+  var rows=[["metric","value"],["model","XGBoost / LogisticRegression"],["roc_auc",MODEL.roc],["pr_auc",MODEL.prauc],["f1",MODEL.f1],["recall",MODEL.recall],["threshold",MODEL.threshold],["tn",MODEL.cm.tn],["fp",MODEL.cm.fp],["fn",MODEL.cm.fn],["tp",MODEL.cm.tp]];
+  var csv=rows.map(function(r){return r.join(",")}).join("\n");
+  var blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="retenio_model_report.csv";a.click();
+  logAction("скачал отчёт по модели");save();
+}
+document.addEventListener("keydown",function(e){var b=e.target.closest&&e.target.closest("[data-a=doc]");if(b&&(e.key=="Enter"||e.key==" ")){e.preventDefault();b.click()}});
+document.addEventListener("submit",function(e){e.preventDefault();var f=e.target,d=new FormData(f);
+if(f.id=="lf"){var em=String(d.get("e")).trim().toLowerCase();if(USERS[em]&&d.get("p")=="demo"){S.u=em;logAction("вошёл в систему");save();location.hash="#home";draw()}else{lemail=em;lerr="Неверная почта или пароль. Для демо используйте пароль demo.";login()}}
+if(f.id=="telf"){S.tel[S.u]=String(d.get("t")).trim();logAction("сохранил телефон");save();say("Телефон сохранён")}
+if(f.id=="apf"){S.appeals.unshift({u:S.u,to:d.get("to"),s:d.get("s"),m:d.get("m"),d:new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"short"})});logAction("отправил обращение руководству");save();say("Обращение отправлено")}});
+window.addEventListener("hashchange",function(){openDoc=-1;modalId=null;draw()});
+draw();
+</script>
+</body>
+</html>
